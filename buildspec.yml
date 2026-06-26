@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+
+  build:
+    commands:
+      - echo Build started
+      - docker build -t elevenlabs-clone .
+      - docker tag elevenlabs-clone:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/elevenlabs-clone:latest
+
+  post_build:
+    commands:
+      - echo Pushing image...
+      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/elevenlabs-clone:latest
+      - printf '[{"name":"elevenlabs-clone","imageUri":"%s"}]' $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/elevenlabs-clone:latest > imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json
