@@ -12,14 +12,14 @@ phases:
   build:
     commands:
       - echo Build started
-      - docker build -t elevenlabs-clone .
-      - docker tag elevenlabs-clone:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/elevenlabs-clone:latest
+      - docker build -t ap-southeast-2/elevenlabs-clone .
+      - docker tag ap-southeast-2/elevenlabs-clone:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/ap-southeast-2/elevenlabs-clone:latest
 
   post_build:
     commands:
       - echo Pushing image...
-      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/elevenlabs-clone:latest
-      - printf '[{"name":"elevenlabs-clone","imageUri":"%s"}]' $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/elevenlabs-clone:latest > imagedefinitions.json
+      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/ap-southeast-2/elevenlabs-clone:latest
+      - printf '[{"name":"ap-southeast-2/elevenlabs-clone","imageUri":"%s"}]' $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/ap-southeast-2/elevenlabs-clone:latest > imagedefinitions.json
 
 artifacts:
   files:
